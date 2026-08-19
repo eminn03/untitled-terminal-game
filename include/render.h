@@ -5,4 +5,4 @@
 
 
 void render();
-const uint8_t* getFrameBuffer();
+const char* getFrameBuffer();

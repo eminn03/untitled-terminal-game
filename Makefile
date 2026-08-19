@@ -9,7 +9,7 @@ LFLAGS = -I$(INC)
 
 
 $(TARGET): $(SRC)
-	$(CC) $(SRC)/* -o $(TARGET) $(CFALGS) $(LFLAGS)
+	$(CC) $(SRC)/*.c -o $(TARGET) $(CFALGS) $(LFLAGS)
 
 run:
 	./$(TARGET)

@@ -1,4 +1,4 @@
-#include "../include/input.h"
+#include "input.h"
 #include <termios.h>
 #include <fcntl.h>
 #include <stdint.h>
@@ -8,8 +8,11 @@
 
 static struct termios termOg;
 static struct termios termRaw;
+
 static uint8_t inputArr[32];
 static ssize_t inputCount;
+
+static Input_t Input;
 
 
 void inputInit(){
@@ -28,13 +31,47 @@ void inputInit(){
 
 void input(){
 
+    inputReset();
+
     inputCount = read(STDIN_FILENO, inputArr, 32);
+
+    if(inputCount > 0){
+    
+        for(size_t i = 0; i < (size_t)inputCount; i++){
+
+            switch(inputArr[i]){
+
+                case 'w':
+                case 'W':
+                    Input.W = true;
+                    break;
+
+                case 'a':
+                case 'A':
+                    Input.A = true;
+                    break;
+
+                case 's':
+                case 'S':
+                    Input.S = true;
+                    break;
+                
+                case 'd':
+                case 'D':
+                    Input.D = true;
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    }
 }
 
-const uint8_t* getInput(){
+const Input_t* getInput(){
 
     //inputArr[31] = '\0';
-    return inputArr;
+    return &Input;
 }
 
 uint8_t getInputCount(){
@@ -45,6 +82,18 @@ uint8_t getInputCount(){
 bool shouldClose(){
 
     return inputArr[0] == 'q';
+}
+
+void inputReset(){
+
+    Input.W = false;
+    Input.A = false;
+    Input.S = false;
+    Input.D = false;
+    Input.E = false;
+    Input.F = false;
+    Input.ENTER = false;
+    Input.SPACE = false;
 }
 
 void inputDeInit(){
