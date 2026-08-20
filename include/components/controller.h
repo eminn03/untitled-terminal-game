@@ -4,4 +4,4 @@
 #include "input.h"
 
 
-typedef Input_t Controller;
+typedef Input_t* Controller;

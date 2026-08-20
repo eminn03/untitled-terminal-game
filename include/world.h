@@ -8,8 +8,10 @@
 #include "components/controller.h"
 
 
-#define MAX_ENTITY_COUNT 256
+#define MAX_ENTITY_COUNT 1024
 
+
+typedef uint32_t Entity;
 
 typedef struct{
 
@@ -28,3 +30,7 @@ typedef struct{
     Controller controller[MAX_ENTITY_COUNT];
 
 }World;
+
+
+void worldInit(World* world);
+Entity worldAddEntity(bool body, bool transform, bool velocity, bool health, bool controller);

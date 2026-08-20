@@ -9,10 +9,10 @@
 static struct termios termOg;
 static struct termios termRaw;
 
-static uint8_t inputArr[32];
 static ssize_t inputCount;
-
 static Input_t Input;
+
+static bool isClosing = false;
 
 
 void inputInit(){
@@ -32,13 +32,18 @@ void inputInit(){
 void input(){
 
     inputReset();
-
-    inputCount = read(STDIN_FILENO, inputArr, 32);
-
-    if(inputCount > 0){
     
-        for(size_t i = 0; i < (size_t)inputCount; i++){
+    uint8_t inputArr[32];
 
+    while((inputCount = read(STDIN_FILENO, inputArr, 32)) > 0){
+    
+        for(ssize_t i = 0; i < inputCount; i++){
+            
+            if (inputArr[i] == '\033' && i + 2 < inputCount && inputArr[i + 1] == '[') {
+                i += 2;
+                continue;
+            }
+            
             switch(inputArr[i]){
 
                 case 'w':
@@ -61,6 +66,35 @@ void input(){
                     Input.D = true;
                     break;
 
+                case 'q':
+                case 'Q':
+                    Input.Q = true;
+                    break;
+
+                case 'e':
+                case 'E':
+                    Input.E = true;
+                    break;
+
+                case 'z':
+                case 'Z':
+                    Input.Z = true;
+                    break;
+
+                case 'x':
+                case 'X':
+                    Input.X = true;
+                    break;
+
+                case 'c':
+                case 'C':
+                    Input.C = true;
+                    break;
+
+                case 27:
+                    isClosing = true;
+                    break;
+
                 default:
                     break;
             }
@@ -70,18 +104,12 @@ void input(){
 
 const Input_t* getInput(){
 
-    //inputArr[31] = '\0';
     return &Input;
-}
-
-uint8_t getInputCount(){
-
-    return inputCount;
 }
 
 bool shouldClose(){
 
-    return inputArr[0] == 'q';
+    return isClosing;
 }
 
 void inputReset(){
@@ -91,6 +119,10 @@ void inputReset(){
     Input.S = false;
     Input.D = false;
     Input.E = false;
+    Input.Q = false;
+    Input.Z = false;
+    Input.X = false;
+    Input.C = false;
     Input.F = false;
     Input.ENTER = false;
     Input.SPACE = false;

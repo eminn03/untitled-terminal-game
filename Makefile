@@ -1,7 +1,7 @@
 CC = gcc
 
 TARGET = build/untitled-terminal-game
-SRC = src
+SRC = src/*.c src/systems/*.c
 INC = include
 
 CFLAGS = -Wall -Wextra -Wshadow -O2
@@ -9,7 +9,7 @@ LFLAGS = -I$(INC)
 
 
 $(TARGET): $(SRC)
-	$(CC) $(SRC)/*.c -o $(TARGET) $(CFALGS) $(LFLAGS)
+	$(CC) $(SRC) -o $(TARGET) $(CFALGS) $(LFLAGS)
 
 run:
 	./$(TARGET)

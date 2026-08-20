@@ -12,6 +12,10 @@ typedef struct{
     bool S;
     bool D;
     bool E;
+    bool Q;
+    bool Z;
+    bool X;
+    bool C;
     bool F;
     bool ENTER;
     bool SPACE;

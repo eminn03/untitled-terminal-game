@@ -1,12 +1,31 @@
 #include <unistd.h>
-#include "../include/draw.h"
-#include "../include/input.h"
-#include "../include/render.h"
+#include "draw.h"
+#include "input.h"
+#include "render.h"
+#include "update.h"
+#include "world.h"
 
 
 int main(){
+
+    World world;
+
+    worldInit(&world);
+
+    Entity player = worldAddEntity(true, true, true, true, true);
+
+    world.body[player].body = '@';
+    world.body[player].sizeX = 2;
+    world.body[player].sizeY = 2;
+
+    world.transform[player].x = 10;
+    world.transform[player].y = 10;
+
+    world.velocity[player].speed = 1;
     
     inputInit();
+
+    world.controller[player] = getInput();
 
     drawInit();
 
@@ -14,7 +33,9 @@ int main(){
 
         input();
 
-        render();
+        update(&world);
+
+        render(&world);
 
         draw();
 

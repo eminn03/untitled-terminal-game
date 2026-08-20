@@ -3,15 +3,9 @@
 #include <unistd.h>
 
 
-// #define FRAMEBUFFER_HEIGHT 55
-// #define FRAMEBUFFER_WIDTH 209
-
-#define FRAMEBUFFER_HEIGHT 43
-#define FRAMEBUFFER_WIDTH 160
-
-
 void drawInit(){
 
+    write(STDOUT_FILENO, "\033[?25l", 6);
     write(STDOUT_FILENO, "\033[2J", 3);
     write(STDOUT_FILENO, "\033[H", 3);
 }
