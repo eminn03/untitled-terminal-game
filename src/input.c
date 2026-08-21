@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <unistd.h>
+#include <stdio.h>
 
 
 static struct termios termOg;
@@ -27,9 +28,52 @@ void inputInit(){
 
     int flags = fcntl(STDIN_FILENO, F_GETFL, 0);
     fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK);
+
+    write(STDOUT_FILENO, "\033[?8l", 5);
 }
 
-void input(){
+
+void inputKitty(){
+
+    inputReset();
+    
+    uint8_t inputBuff[32];
+    ssize_t n;
+
+    while((n = read(STDIN_FILENO, inputBuff, sizeof(inputBuff))) > 0){
+
+        for(ssize_t i = 0; i < n; i++){
+
+            if (inputBuff[i] == '\033' && i + 1 < n && inputBuff[i + 1] == '[') {
+                i += 2;
+                int key_code = 0;
+
+                // Tuş kodunu sayıya çevir
+                while (i < n && inputBuff[i] >= '0' && inputBuff[i] <= '9') {
+                    key_code = key_code * 10 + (inputBuff[i] - '0');
+                    i++;
+                }
+
+                // 'u' karakterine kadar olan fazlalıkları (varsa modifier vs.) atla
+                while (i < n && inputBuff[i] != 'u') {
+                    i++;
+                }
+
+                switch (key_code) {
+                    case 'w': case 'W': Input.W = true; break;
+                    case 'A': case 97:  Input.A = true; break;
+                    case 's': case 'S': Input.S = true; break;
+                    case 'd': case 'D': Input.D = true; break;
+                    case 'q': case 'Q': Input.Q = true; break;
+                }
+                continue;
+            }
+        }
+    }
+}
+
+
+void inputClassic(){
 
     inputReset();
     
@@ -47,47 +91,47 @@ void input(){
             switch(inputArr[i]){
 
                 case 'w':
-                case 'W':
+                case '8':
                     Input.W = true;
                     break;
 
                 case 'a':
-                case 'A':
+                case '4':
                     Input.A = true;
                     break;
 
                 case 's':
-                case 'S':
+                case '5':
                     Input.S = true;
                     break;
                 
                 case 'd':
-                case 'D':
+                case '6':
                     Input.D = true;
                     break;
 
                 case 'q':
-                case 'Q':
+                case '7':
                     Input.Q = true;
                     break;
 
                 case 'e':
-                case 'E':
+                case '9':
                     Input.E = true;
                     break;
 
                 case 'z':
-                case 'Z':
+                case '1':
                     Input.Z = true;
                     break;
 
                 case 'x':
-                case 'X':
+                case '2':
                     Input.X = true;
                     break;
 
                 case 'c':
-                case 'C':
+                case '3':
                     Input.C = true;
                     break;
 
@@ -130,5 +174,10 @@ void inputReset(){
 
 void inputDeInit(){
 
+    printf("\x1b[<u");
+    fflush(stdout);
+    
     tcsetattr(STDIN_FILENO, TCSAFLUSH, &termOg);
+    
+    write(STDOUT_FILENO, "\033[?8h", 5);
 }

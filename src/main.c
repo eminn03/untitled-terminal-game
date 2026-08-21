@@ -4,34 +4,25 @@
 #include "render.h"
 #include "update.h"
 #include "world.h"
+#include "maps/map01.h"
 
 
 int main(){
 
     World world;
+    Map map = map01;
 
-    worldInit(&world);
 
-    Entity player = worldAddEntity(true, true, true, true, true);
-
-    world.body[player].body = '@';
-    world.body[player].sizeX = 2;
-    world.body[player].sizeY = 2;
-
-    world.transform[player].x = 10;
-    world.transform[player].y = 10;
-
-    world.velocity[player].speed = 1;
-    
     inputInit();
-
-    world.controller[player] = getInput();
 
     drawInit();
 
+    worldInit(&world, &map, getInput());
+
+
     while(!shouldClose()){
 
-        input();
+        inputClassic();
 
         update(&world);
 

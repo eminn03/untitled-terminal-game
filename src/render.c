@@ -35,8 +35,8 @@ static void renderRectangle(char framebuffer[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WID
 
     for(size_t i = 0; i < sizeY; i++)
         for(size_t j = 0; j < sizeX; j++)
-            if((roundToInt(positionX) + j)/**2*/ < FRAMEBUFFER_WIDTH && roundToInt(positionX) + j >= 0 && roundToInt(positionY) + i < FRAMEBUFFER_HEIGHT && roundToInt(positionY) + i >= 0){
-                framebuffer[roundToInt(positionY) + i][(roundToInt(positionX) + j)/* * 2*/] = c;
-                //framebuffer[roundToInt(positionY) + i][(roundToInt(positionX) + j) * 2 + 1] = c;
+            if(((int)positionX + j)/**2*/ < FRAMEBUFFER_WIDTH && (int)positionX + j >= 0 && (int)positionY + i < FRAMEBUFFER_HEIGHT && (int)positionY + i >= 0){
+                framebuffer[(int)positionY + i][((int)positionX) + j/* * 2*/] = c;
+                //framebuffer[(int)positionY) + i][((int)positionX) + j) * 2 + 1] = c;
             }
 }

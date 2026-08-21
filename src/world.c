@@ -1,26 +1,28 @@
 #include "world.h"
+#include "entities/player.h"
 
 
-static World* p_world;
+void worldInit(World* world, Map* map, const Input_t* input){
 
+    world->entityCount = 0;
+    world->map = map;
+    
+    for(size_t i = 0; i < map->entityCount; i++){
 
-void worldInit(World* world){
+        switch(map->spawn[i].entity){
 
-    p_world = world;
-    p_world->entityCount = 0;
+            case PLAYER:
+                createPlayer(world, input, map->spawn[i].x, map->spawn[i].y);
+                break;
+        }
+    }
 }
 
-Entity worldAddEntity(bool body, bool transform, bool velocity, bool health, bool controller){
+Entity worldAddEntity(World* world){
 
-    Entity this = p_world->entityCount;
+    Entity this = world->entityCount;
 
-    p_world->hasBody[this] = body;
-    p_world->hasTransform[this] = transform;
-    p_world->hasVelocity[this] = velocity;
-    p_world->hasHealth[this] = health;
-    p_world->hasController[this] = controller;
-    
-    p_world->entityCount++;
+    world->entityCount++;
 
     return this;
 }

@@ -24,7 +24,8 @@ typedef struct{
 
 
 void inputInit();
-void input();
+void inputClassic();
+void inputKitty();
 const Input_t* getInput();
 uint8_t getInputCount();
 bool shouldClose();

@@ -1,7 +1,7 @@
 CC = gcc
 
 TARGET = build/untitled-terminal-game
-SRC = src/*.c src/systems/*.c
+SRC = src/*.c src/systems/*.c src/maps/*.c src/entities/*.c
 INC = include
 
 CFLAGS = -Wall -Wextra -Wshadow -O2

@@ -6,9 +6,11 @@
 #include "components/velocity.h"
 #include "components/health.h"
 #include "components/controller.h"
+#include "map.h"
+#include "input.h"
 
 
-#define MAX_ENTITY_COUNT 1024
+#define MAX_ENTITY_COUNT 256
 
 
 typedef uint32_t Entity;
@@ -16,6 +18,8 @@ typedef uint32_t Entity;
 typedef struct{
 
     uint32_t entityCount;
+
+    Map* map;
 
     bool hasTransform[MAX_ENTITY_COUNT];
     bool hasBody[MAX_ENTITY_COUNT];
@@ -32,5 +36,5 @@ typedef struct{
 }World;
 
 
-void worldInit(World* world);
-Entity worldAddEntity(bool body, bool transform, bool velocity, bool health, bool controller);
+void worldInit(World* world, Map* map, const Input_t* input);
+Entity worldAddEntity(World* world);

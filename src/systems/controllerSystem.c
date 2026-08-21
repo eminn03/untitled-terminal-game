@@ -14,22 +14,22 @@ void updateController(World* world){
             if(world->controller[i]->Q){
 
                 world->velocity[i].y = -world->velocity[i].speed * NORMALIZE_CONSTANT;
-                world->velocity[i].x = -world->velocity[i].speed * NORMALIZE_CONSTANT;
+                world->velocity[i].x = -world->velocity[i].speed * NORMALIZE_CONSTANT * 2;
             }
             else if(world->controller[i]->E){
 
                 world->velocity[i].y = -world->velocity[i].speed * NORMALIZE_CONSTANT;
-                world->velocity[i].x = +world->velocity[i].speed * NORMALIZE_CONSTANT;
+                world->velocity[i].x = +world->velocity[i].speed * NORMALIZE_CONSTANT * 2;
             }
             else if(world->controller[i]->Z){
 
                 world->velocity[i].y = +world->velocity[i].speed * NORMALIZE_CONSTANT;
-                world->velocity[i].x = -world->velocity[i].speed * NORMALIZE_CONSTANT;
+                world->velocity[i].x = -world->velocity[i].speed * NORMALIZE_CONSTANT * 2;
             }
             else if(world->controller[i]->C){
 
                 world->velocity[i].y = +world->velocity[i].speed * NORMALIZE_CONSTANT;
-                world->velocity[i].x = +world->velocity[i].speed * NORMALIZE_CONSTANT;
+                world->velocity[i].x = +world->velocity[i].speed * NORMALIZE_CONSTANT * 2;
             }
 
             else {
@@ -45,10 +45,10 @@ void updateController(World* world){
             
 
                 if(world->controller[i]->A)
-                    world->velocity[i].x = -world->velocity[i].speed;
+                    world->velocity[i].x = -world->velocity[i].speed * 2;
             
                 else if(world->controller[i]->D)
-                    world->velocity[i].x = world->velocity[i].speed;
+                    world->velocity[i].x = world->velocity[i].speed * 2;
 
                 else
                     world->velocity[i].x = 0;
