@@ -28,7 +28,7 @@ typedef struct{
     size_t sizeY;
     char* tilemap;
 
-    size_t entityCount;
+    size_t spawnCount;
     Spawn* spawn;
 
 }Map;

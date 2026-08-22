@@ -13,11 +13,9 @@ static char tileMap[] = {
 };
 
 
-Spawn spawnMap = {
+Spawn spawnMap[] = {
     
-    .entity = PLAYER,
-    .x = 50,
-    .y = 20
+    {.entity = PLAYER, .x = 50, .y = 20}
 };
 
 
@@ -27,7 +25,12 @@ const Map map01 = {
     .sizeX = 10,
     .sizeY = 5,
 
-    .spawn = &spawnMap,
-    .entityCount = 1
+    .spawn = spawnMap,
+    .spawnCount = 1
 };
 
+
+Map getMap(){
+
+    return map01;
+}

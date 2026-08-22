@@ -19,4 +19,6 @@ Entity createPlayer(World *world, const Input_t* input, float posX, float posY){
     world->body[player].sizeX = 2;
 
     world->controller[player] = input;
+
+    return player;
 }

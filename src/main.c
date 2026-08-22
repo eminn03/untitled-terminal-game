@@ -10,7 +10,7 @@
 int main(){
 
     World world;
-    Map map = map01;
+    Map map = getMap();
 
 
     inputInit();

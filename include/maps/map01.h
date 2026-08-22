@@ -4,4 +4,4 @@
 #include "map.h"
 
 
-extern const Map map01;
+Map getMap();
