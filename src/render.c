@@ -5,6 +5,7 @@
 
 
 static void renderRectangle(char fb[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], float positionX, float positionY, uint8_t sizeX, uint8_t sizeY, char c);
+static void renderMap(char fb[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], const Map* map);
 
 
 static char framebuffer[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH];
@@ -20,6 +21,7 @@ void render(World* world){
 
         if(world->hasBody[i]){
 
+            renderMap(framebuffer, world->map);
             renderRectangle(framebuffer, world->transform[i].x, world->transform[i].y, world->body[i].sizeX, world->body[i].sizeY, world->body[i].body);
         }
     }
@@ -43,5 +45,20 @@ static void renderRectangle(char fb[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], floa
                 return;
                 
             fb[y][x] = c;
+        }
+}
+
+static void renderMap(char fb[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], const Map* map){
+
+    for(int i = 0; i < map->sizeY; i++)
+        for(int j = 0; j < map->sizeX; j++){
+        
+            int x = j;
+            int y = i;
+
+            if(x >= FRAMEBUFFER_WIDTH || x < 0 || y >= FRAMEBUFFER_HEIGHT || y < 0)
+                return;
+
+            fb[y][x] = map->tileMap[y*map->sizeX + x];
         }
 }

@@ -6,6 +6,7 @@
 #include "components/velocity.h"
 #include "components/health.h"
 #include "components/controller.h"
+#include "components/collision.h"
 #include "map.h"
 #include "input.h"
 
@@ -26,15 +27,20 @@ typedef struct{
     bool hasVelocity[MAX_ENTITY_COUNT];
     bool hasHealth[MAX_ENTITY_COUNT];
     bool hasController[MAX_ENTITY_COUNT];
+    bool isAlive[MAX_ENTITY_COUNT];
+    bool isPermanent[MAX_ENTITY_COUNT];
 
     Transform transform[MAX_ENTITY_COUNT];
     Body body[MAX_ENTITY_COUNT];
     Velocity velocity[MAX_ENTITY_COUNT];
     Health health[MAX_ENTITY_COUNT];
     Controller controller[MAX_ENTITY_COUNT];
+    Collision collision[MAX_ENTITY_COUNT];
+    Collision collidesWith[MAX_ENTITY_COUNT];
 
 }World;
 
 
-void worldInit(World* world, const Map* map, const Input_t* input);
+void worldInit(World* world, const Input_t* input);
+void worldLoadMap(World* world, const Map* map);
 Entity worldAddEntity(World* world);

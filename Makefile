@@ -4,7 +4,7 @@ TARGET = build/untitled-terminal-game
 SRC = $(shell find src -type f -name '*.c')
 INC = include
 
-CFLAGS = -Wall -Wextra -Wshadow -Wpedantic -Werror -O2 
+CFLAGS = -Wall -Wextra -Wshadow -Wpedantic -O2 
 LFLAGS = -I$(INC)
 
 

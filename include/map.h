@@ -1,7 +1,8 @@
 #pragma once
 
 
-#include <stddef.h>
+#include <stdint.h>
+#include "components/collision.h"
 
 
 typedef enum{
@@ -24,11 +25,13 @@ typedef struct{
 
 typedef struct{
 
-    size_t sizeX;
-    size_t sizeY;
-    const char* tilemap;
+    int sizeX;
+    int sizeY;
+    const char* tileMap;
 
-    size_t spawnCount;
+    int spawnCount;
     const Spawn* spawn;
+
+    const Collision* collisionMap;
 
 }Map;

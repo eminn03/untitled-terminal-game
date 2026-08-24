@@ -29,7 +29,7 @@ void inputInit(){
     int flags = fcntl(STDIN_FILENO, F_GETFL, 0);
     fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK);
 
-    write(STDOUT_FILENO, "\033[?8l", 5);
+    //write(STDOUT_FILENO, "\033[?8l", 5);
 }
 
 
@@ -85,48 +85,57 @@ void inputClassic(){
             
             switch(inputArr[i]){
 
+                case 'W':
+                    Input.attack = true;
                 case 'w':
-                case '8':
                     Input.W = true;
                     break;
 
+                case 'A':
+                    Input.attack = true;
                 case 'a':
-                case '4':
                     Input.A = true;
                     break;
 
+                case 'S':
+                    Input.attack = true;
                 case 's':
-                case '5':
                     Input.S = true;
                     break;
                 
+                case 'D':
+                    Input.attack = true;
                 case 'd':
-                case '6':
                     Input.D = true;
                     break;
 
+                case 'Q':
+                    Input.attack = true;
                 case 'q':
-                case '7':
                     Input.Q = true;
                     break;
 
+                case 'E':
+                    Input.attack = true;
                 case 'e':
-                case '9':
                     Input.E = true;
                     break;
 
+                case 'Z':
+                    Input.attack = true;
                 case 'z':
-                case '1':
                     Input.Z = true;
                     break;
 
+                case 'X':
+                    Input.attack = true;
                 case 'x':
-                case '2':
                     Input.X = true;
                     break;
 
+                case 'C':
+                    Input.attack = true;
                 case 'c':
-                case '3':
                     Input.C = true;
                     break;
 
@@ -174,5 +183,5 @@ void inputDeInit(){
     
     tcsetattr(STDIN_FILENO, TCSAFLUSH, &termOg);
     
-    write(STDOUT_FILENO, "\033[?8h", 5);
+    //write(STDOUT_FILENO, "\033[?8h", 5);
 }

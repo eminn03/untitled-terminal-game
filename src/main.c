@@ -17,9 +17,9 @@ int main(){
 
     drawInit();
 
-    worldInit(&world, map, getInput());
+    worldInit(&world, getInput());
 
-    world.controller[0] = getInput();
+    worldLoadMap(&world, map);
 
     while(!shouldClose()){
 

@@ -16,6 +16,4 @@ void draw(){
     write(STDOUT_FILENO, "\033[H", 3);
     
     write(STDOUT_FILENO, getFrameBuffer(), FRAMEBUFFER_WIDTH * FRAMEBUFFER_HEIGHT);
-
-    write(STDOUT_FILENO, "\033[2J", 3);
 }

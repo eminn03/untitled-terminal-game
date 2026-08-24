@@ -19,6 +19,7 @@ typedef struct{
     bool F;
     bool ENTER;
     bool SPACE;
+    bool attack;
 
 }Input_t;
 

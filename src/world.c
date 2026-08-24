@@ -2,17 +2,30 @@
 #include "entities/player.h"
 
 
-void worldInit(World* world, const Map* map, const Input_t* input){
+static Entity player;
+
+
+void worldInit(World* world, const Input_t* input){
 
     world->entityCount = 0;
+
+    player = createPlayer(world, input, 0, 0);
+}
+
+void worldLoadMap(World* world, const Map* map){
+
     world->map = map;
-    
-    for(size_t i = 0; i < map->spawnCount; i++){
+
+    for(int i = 0; i < map->spawnCount; i++){
 
         switch(map->spawn[i].entity){
 
             case PLAYER:
-                createPlayer(world, input, map->spawn[i].x, map->spawn[i].y);
+                world->transform[i] = (Transform){
+
+                    .x = map->spawn[i].x,
+                    .y = map->spawn[i].y
+                };
                 break;
 
             default:
@@ -22,6 +35,9 @@ void worldInit(World* world, const Map* map, const Input_t* input){
 }
 
 Entity worldAddEntity(World* world){
+
+    if(world->entityCount >= MAX_ENTITY_COUNT)
+        return (Entity){0};
 
     Entity this = world->entityCount;
 
