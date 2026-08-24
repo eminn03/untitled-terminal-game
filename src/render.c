@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 
-static void renderRectangle(char framebuffer[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], float positionX, float positionY, uint8_t sizeX, uint8_t sizeY, char c);
+static void renderRectangle(char fb[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], float positionX, float positionY, uint8_t sizeX, uint8_t sizeY, char c);
 
 
 static char framebuffer[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH];
@@ -31,12 +31,17 @@ const char* getFrameBuffer(){
 }
 
 
-static void renderRectangle(char framebuffer[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], float positionX, float positionY, uint8_t sizeX, uint8_t sizeY, char c){
+static void renderRectangle(char fb[FRAMEBUFFER_HEIGHT][FRAMEBUFFER_WIDTH], float positionX, float positionY, uint8_t sizeX, uint8_t sizeY, char c){
 
-    for(size_t i = 0; i < sizeY; i++)
-        for(size_t j = 0; j < sizeX; j++)
-            if(((int)positionX + j)/**2*/ < FRAMEBUFFER_WIDTH && (int)positionX + j >= 0 && (int)positionY + i < FRAMEBUFFER_HEIGHT && (int)positionY + i >= 0){
-                framebuffer[(int)positionY + i][((int)positionX) + j/* * 2*/] = c;
-                //framebuffer[(int)positionY) + i][((int)positionX) + j) * 2 + 1] = c;
-            }
+    for(int i = 0; i < sizeY; i++)
+        for(int j = 0; j < sizeX; j++){
+
+            int x = roundToInt(positionX) + j;
+            int y = roundToInt(positionY) + i;
+
+            if(x >= FRAMEBUFFER_WIDTH || x < 0 || y >= FRAMEBUFFER_HEIGHT || y < 0)
+                return;
+                
+            fb[y][x] = c;
+        }
 }

@@ -1,18 +1,21 @@
 CC = gcc
 
 TARGET = build/untitled-terminal-game
-SRC = src/*.c src/systems/*.c src/maps/*.c src/entities/*.c
+SRC = $(shell find src -type f -name '*.c')
 INC = include
 
-CFLAGS = -Wall -Wextra -Wshadow -O2
+CFLAGS = -Wall -Wextra -Wshadow -Wpedantic -Werror -O2 
 LFLAGS = -I$(INC)
 
 
+all: $(TARGET)
+
 $(TARGET): $(SRC)
-	$(CC) $(SRC) -o $(TARGET) $(CFALGS) $(LFLAGS)
+	@mkdir -p build
+	$(CC) $(SRC) -o $(TARGET) $(CFLAGS) $(LFLAGS)
 
 run:
-	./$(TARGET)
+	@./$(TARGET)
 
 clean:
-	rm -rf build/*
+	rm -rf build

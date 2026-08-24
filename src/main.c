@@ -10,15 +10,16 @@
 int main(){
 
     World world;
-    Map map = getMap();
+    const Map* map = getMap();
 
 
     inputInit();
 
     drawInit();
 
-    worldInit(&world, &map, getInput());
+    worldInit(&world, map, getInput());
 
+    world.controller[0] = getInput();
 
     while(!shouldClose()){
 

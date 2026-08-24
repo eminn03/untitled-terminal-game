@@ -2,7 +2,7 @@
 #include "entities/player.h"
 
 
-void worldInit(World* world, Map* map, const Input_t* input){
+void worldInit(World* world, const Map* map, const Input_t* input){
 
     world->entityCount = 0;
     world->map = map;

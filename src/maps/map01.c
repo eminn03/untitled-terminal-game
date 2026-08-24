@@ -2,7 +2,7 @@
 #include "map.h"
 
 
-static char tileMap[] = {
+static const char tileMap[] = {
 
 "##########"
 "#        #"
@@ -13,7 +13,7 @@ static char tileMap[] = {
 };
 
 
-Spawn spawnMap[] = {
+static const Spawn spawnMap[] = {
     
     {.entity = PLAYER, .x = 50, .y = 20}
 };
@@ -30,7 +30,7 @@ const Map map01 = {
 };
 
 
-Map getMap(){
+const Map* getMap(){
 
-    return map01;
+    return &map01;
 }

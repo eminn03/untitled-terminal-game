@@ -11,12 +11,18 @@ Entity createPlayer(World *world, const Input_t* input, float posX, float posY){
     world->hasHealth[player] = true;
     world->hasController[player] = true;
 
-    world->transform[player].x = posX;
-    world->transform[player].y = posY;
+    world->transform[player] = (Transform){
 
-    world->body[player].body = '@';
-    world->body[player].sizeX = 3;
-    world->body[player].sizeX = 2;
+        .x = posX,
+        .y = posY
+    };
+
+    world->body[player] = (Body){
+    
+        .body = '@',
+        .sizeX = 3,
+        .sizeY = 2
+    };
 
     world->controller[player] = input;
 

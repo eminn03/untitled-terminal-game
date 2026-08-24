@@ -83,11 +83,6 @@ void inputClassic(){
     
         for(ssize_t i = 0; i < inputCount; i++){
             
-            if (inputArr[i] == '\033' && i + 2 < inputCount && inputArr[i + 1] == '[') {
-                i += 2;
-                continue;
-            }
-            
             switch(inputArr[i]){
 
                 case 'w':

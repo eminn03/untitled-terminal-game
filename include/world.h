@@ -19,7 +19,7 @@ typedef struct{
 
     uint32_t entityCount;
 
-    Map* map;
+    const Map* map;
 
     bool hasTransform[MAX_ENTITY_COUNT];
     bool hasBody[MAX_ENTITY_COUNT];
@@ -36,5 +36,5 @@ typedef struct{
 }World;
 
 
-void worldInit(World* world, Map* map, const Input_t* input);
+void worldInit(World* world, const Map* map, const Input_t* input);
 Entity worldAddEntity(World* world);
